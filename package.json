@@ -14,15 +14,15 @@
     "@tailwindcss/browser": "^4.1.3",
     "cors": "^2.8.6",
     "dotenv": "^17.4.0",
-    "ethers": "^6.16.0",
+    "ethers": "^6.17.0",
     "express": "^5.2.1",
     "openai": "^6.33.0",
-    "tsx": "^4.21.0",
-    "ws": "^8.20.0"
+    "tsx": "^4.23.0",
+    "ws": "^8.21.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
     "typescript": "~5.8.2",
-    "vite": "^6.2.0"
+    "vite": "^8.1.3"
   }
 }
