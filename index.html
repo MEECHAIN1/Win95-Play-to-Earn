@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Windows 95 Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@0.7.0",
+          "@tailwindcss/browser": "https://esm.sh/@tailwindcss/browser@^4.1.3"
+        }
+      }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div class="desktop" id="desktop">
+      <!-- Desktop Icons -->
+      <div class="icon" data-app="myComputer">
+        <img
+          src="https://storage.googleapis.com/gemini-95-icons/mycomputer.png"
+          alt="My Computer"
+          style="width: 70px; height: 50px"
+        />
+        <span>My Gemtop</span>
+      </div>
+      <div class="icon" data-app="chrome">
+        <img src="https://storage.googleapis.com/gemini-95-icons/chrome-icon-2.png" alt="Chrome" />
+        <span>Chrome</span>
+      </div>
+      <div class="icon" data-app="notepad">
+        <img src="https://storage.googleapis.com/gemini-95-icons/GemNotes.png" alt="Notepad" />
+        <span>GemNotes</span>
+      </div>
+      <div class="icon" data-app="paint">
+        <img src="https://storage.googleapis.com/gemini-95-icons/gempaint.png" alt="Paint" />
+        <span>GemPaint</span>
+      </div>
+      <div class="icon" data-app="doom">
+        <img
+          src="https://64.media.tumblr.com/1d89dfa76381e5c14210a2149c83790d/7a15f84c681c1cf9-c1/s540x810/86985984be99d5591e0cbc0dea6f05ffa3136dac.png"
+          alt="Doom II"
+        />
+        <span>Doom II</span>
+      </div>
+      <div class="icon" data-app="gemini">
+        <img
+          src="https://storage.googleapis.com/gemini-95-icons/GeminiChatRetro.png"
+          alt="Gemini App"
+        />
+        <span>Gemini App</span>
+      </div>
+      <div class="icon" data-app="minesweeper">
+        <img
+          src="https://storage.googleapis.com/gemini-95-icons/gemsweeper.png"
+          alt="Minesweeper"
+          style="width: 48px; height: 48px"
+        />
+        <span>GemSweeper</span>
+      </div>
+      <div class="icon" data-app="mediaPlayer">
+        <img
+          src="https://storage.googleapis.com/gemini-95-icons/ytmediaplayer.png"
+          alt="Media Player"
+          style="width: 48px; height: 48px"
+        />
+        <span>GemPlayer</span>
+      </div>
+      <div class="icon" data-app="ritualDao">
+        <img
+          src="https://app.meechain.live/src/assets/images/ritual_chain.png"
+          alt="Ritual DAO"
+          style="width: 48px; height: 48px"
+        />
+        <span>Ritual DAO</span>
+      </div>
+
+
+      <!-- Windows -->
+      <div class="window resizable" id="myComputer">
+        <div class="window-titlebar">
+          <span class="window-title">My Gemtop</span>
+          <div class="window-controls">
+            <div class="window-minimize window-control-button">−</div>
+            <div class="window-close window-control-button">✕</div>
+          </div>
+        </div>
+        <div class="window-content" style="background-color: white">
+          <div id="c-drive-icon" class="window-icon">
+            <img src="https://storage.googleapis.com/gemini-95-icons/cdrive.png" alt="C Drive" />
+            <span>C:</span>
+          </div>
+          <div id="c-drive-content" style="display: none">
+            <div id="secret-image-icon" class="window-icon">
+              <img
+                src="https://win98icons.alexmeub.com/icons/png/paint_file-0.png"
+                alt="Secret File"
+              />
+              <span>dontshowthis<br />toanyone.jpg</span>
+            </div>
+            <div id="playtoearn-story-icon" class="window-icon">
+              <img
+                src="https://win98icons.alexmeub.com/icons/png/notepad_file-0.png"
+                alt="Story File"
+              />
+              <span>playtoearn_story.txt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="window resizable" id="chrome">
+        <div class="window-titlebar">
+          <span class="window-title">Chrome</span>
+          <div class="window-controls">
+            <div class="window-minimize window-control-button">−</div>
+            <div class="window-close window-control-button">✕</div>
+          </div>
+        </div>
+        <div class="window-content">
+          <div class="browser-toolbar">
+            <div class="address-bar-container">
+              <input
+                type="text"
+                class="browser-address-bar"
+                placeholder="Enter a website URL..."
+                value="https://www.google.com"
+              />
+              <button class="browser-go-button">Go!</button>
+            </div>
+          </div>
+          <div class="browser-viewport">
+            <iframe
+              id="browser-frame"
+              src="https://web.archive.org/web/19990428171538/http://google.com/"
+              width="100%"
+              height="100%"
+            ></iframe>
+            <div class="browser-loading">
+              Generating website...
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="window resizable" id="notepad">
+        <div class="window-titlebar">
+          <span class="window-title">GemNotes</span>
+          <div class="window-controls">
+            <div class="window-minimize window-control-button">−</div>
+            <div class="window-close window-control-button">✕</div>
+          </div>
+        </div>
+        <div class="window-content">
+          <div class="notepad-menu">
+            <button class="notepad-story-button">Generate Story</button>
+          </div>
+          <textarea
+            class="notepad-textarea"
+            style="
+              width: 100%;
+              height: calc(100% - 30px);
+              border: none;
+              outline: none;
+              resize: none;
+              background-color: white;
+              border: 1px solid #808080;
+            "
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="window resizable" id="paint">
+        <div class="window-titlebar">
+          <span class="window-title">GemPaint</span>
+          <div class="window-controls">
+            <div class="window-minimize window-control-button">−</div>
+            <div class="window-close window-control-button">✕</div>
+          </div>
+        </div>
+        <div
+          class="window-content"
+          style="
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            margin: 0;
+            background-color: #c0c0c0;
+          "
+        >
+          <div class="paint-toolbar">
+            <div class="paint-colors">
+              <button
+                class="paint-color-swatch"
+                data-color="black"
+                style="background-color: black"
+              ></button>
+              <button
+                class="paint-color-swatch"
+                data-color="red"
+                style="background-color: red"
+              ></button>
+              <button
+                class="paint-color-swatch"
+                data-color="blue"
+                style="background-color: blue"
+              ></button>
+              <button
+                class="paint-color-swatch"
+                data-color="green"
+                style="background-color: green"
+              ></button>
+              <button
+                class="paint-color-swatch"
+                data-color="yellow"
+                style="background-color: yellow"
+              ></button>
+              <button class="paint-color-swatch" data-color="white" style="background-color: white">
+                E
+              </button>
+            </div>
+            <div class="paint-brush-sizes">
+              <button class="paint-size-button" data-size="2">S</button>
+              <button class="paint-size-button" data-size="5">M</button>
+              <button class="paint-size-button" data-size="10">L</button>
+            </div>
+            <button class="paint-clear-button">Clear</button>
+          </div>
+          <canvas
+            id="paint-canvas"
+            style="flex-grow: 1; background-color: white; cursor: crosshair; display: block"
+          ></canvas>
+        </div>
+      </div>
+
+      <div class="window resizable" id="doom">
+        <div class="window-titlebar">
+          <span class="window-title">Doom II</span>
+          <div class="window-controls">
+            <div class="window-minimize window-control-button">−</div>
+            <div class="window-close window-control-button">✕</div>
+          </div>
+        </div>
+        <div class="window-content" id="doom-content">
+        </div>
+      </div>
+
+      <div class="window resizable" id="gemini">
+        <div class="window-titlebar">
+          <span class="window-title">Gemini App</span>
+          <div class="window-controls">
+            <div class="window-minimize window-control-button">−</div>
+            <div class="window-close window-control-button">✕</div>
+          </div>
+        </div>
+        <div class="window-content gemini-chat-content">
+          <div class="gemini-chat-history">
+          </div>
+          <div class="gemini-chat-input-area">
+            <input type="text" class="gemini-chat-input" placeholder="Type your message..." />
+            <button class="gemini-chat-send">Send</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="window resizable" id="minesweeper" style="width: 400px; height: 450px">
+        <div class="window-titlebar">
+          <span class="window-title">GemSweeper</span>
+          <div class="window-controls">
+            <div class="window-minimize window-control-button">−</div>
+            <div class="window-close window-control-button">✕</div>
+          </div>
+        </div>
+        <div
+          class="window-content minesweeper-content"
+          style="
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            margin: 0;
+            background-color: #c0c0c0;
+          "
+        >
+          <div class="minesweeper-controls">
+            <div class="minesweeper-info minesweeper-flag-count">🚩 10</div>
+            <button class="minesweeper-reset-button">🙂</button>
+            <div class="minesweeper-info minesweeper-timer">⏱️ 0</div>
+          </div>
+          <div class="minesweeper-hint-area">
+            <button class="minesweeper-hint-button">💡 Hint</button>
+            <div class="minesweeper-commentary">Let's play! Click a square to start.</div>
+          </div>
+          <div class="minesweeper-grid-container">
+            <div class="minesweeper-grid" id="minesweeper-board">
+            </div>
+          </div>
+          <div id="minesweeper-reward-area" style="display: none; background: #000; color: #00FF00; padding: 5px; font-family: 'Courier New', Courier, monospace; font-size: 12px; border-top: 2px solid #808080;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span>🏆 WINNER! Reward: <span id="minesweeper-reward-amount">5.00</span> MEE</span>
+              <button id="minesweeper-claim-button" class="retro-button" style="padding: 2px 8px; font-size: 10px;">CLAIM</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="window resizable" id="imageViewer" style="width: 350px; height: 300px">
+        <div class="window-titlebar">
+          <span class="window-title" id="image-viewer-title">Image Viewer</span>
+          <div class="window-controls">
+            <div class="window-minimize window-control-button">−</div>
+            <div class="window-close window-control-button">✕</div>
+          </div>
+        </div>
+        <div
+          class="window-content image-viewer-content"
+          style="
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #808080;
+          "
+        >
+          <img
+            id="image-viewer-img"
+            src=""
+            alt="Image"
+            style="max-width: 100%; max-height: 100%; object-fit: contain"
+          />
+        </div>
+      </div>
+
+      <div class="window resizable" id="mediaPlayer" style="width: 520px; height: 500px;">
+        <div class="window-titlebar">
+          <span class="window-title">GemPlayer</span>
+          <div class="window-controls">
+            <div class="window-minimize window-control-button">−</div>
+            <div class="window-close window-control-button">✕</div>
+          </div>
+        </div>
+        <div class="window-content media-player-content">
+          <div class="media-player-url-bar">
+            <input type="text" class="media-player-input" placeholder="Enter YouTube Video URL or ID" />
+            <button class="media-player-load-button">Load</button>
+          </div>
+          <div class="media-player-video-container">
+            <div id="youtube-player-mediaPlayer">
+                 <p class="media-player-status-message">Loading GemPlayer...</p>
+            </div>
+          </div>
+          <div class="media-player-controls-panel">
+            <div class="media-player-buttons-group">
+                <button class="media-player-control-button" id="media-player-play" title="Play">▶</button>
+                <button class="media-player-control-button" id="media-player-pause" title="Pause">❚❚</button>
+                <button class="media-player-control-button" id="media-player-stop" title="Stop">■</button>
+            </div>
+            <div class="media-player-progress-bar-container-placeholder">
+                <div class="media-player-progress-bar-placeholder"></div>
+            </div>
+            <div class="media-player-volume-placeholder">
+                <span>🔊</span>
+                <div class="media-player-volume-slider-placeholder"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="window resizable" id="ritualDao" style="width: 400px; height: 350px;">
+        <div class="window-titlebar">
+          <span class="window-title">Ritual DAO Dashboard</span>
+          <div class="window-controls">
+            <div class="window-minimize window-control-button">−</div>
+            <div class="window-close window-control-button">✕</div>
+          </div>
+        </div>
+        <div class="window-content dao-dashboard-content">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; border-bottom: 1px solid #008800; padding-bottom: 10px;">
+            <img src="https://app.meechain.live/src/assets/images/ritual_chain.png" style="width: 32px; height: 32px;" />
+            <span style="font-size: 16px; font-weight: bold; color: #00FF00;">Ritual Chain</span>
+          </div>
+          <div class="dao-tabs">
+            <button class="dao-tab-btn active" data-tab="dashboard">Dashboard</button>
+            <button class="dao-tab-btn" data-tab="governance">Governance</button>
+            <button class="dao-tab-btn" data-tab="staking">Staking</button>
+          </div>
+
+          <div class="dao-tab-content" id="tab-dashboard">
+            <div class="dao-wallet-section">
+              <button id="dao-connect-wallet" class="retro-button">Connect Wallet</button>
+              <div id="dao-wallet-info" style="display: none;">
+                <span class="status-icon">👛</span> <span id="dao-wallet-address" class="status-value">0x...</span>
+                <div style="font-size: 10px; margin-top: 4px; color: #FFFF00;">
+                  Balance: <span id="dao-mee-balance">0.00</span> MEE
+                </div>
+              </div>
+            </div>
+            <div class="dao-status-list">
+              <div class="dao-status-item"><span class="status-icon">✅</span> LivePrice <span class="status-separator">—</span> <span class="status-value" id="dao-live-price">$0.0842</span></div>
+              <div class="dao-status-item"><span class="status-icon">✅</span> Price History <span class="status-separator">—</span> <span class="status-value" id="dao-price-history">49 points</span></div>
+              <div class="dao-status-item"><span class="status-icon">✅</span> DAO Proposals <span class="status-separator">—</span> <span class="status-value" id="dao-proposals">4 proposals</span></div>
+              <div class="dao-status-item"><span class="status-icon">✅</span> DAO Stats <span class="status-separator">—</span> <span class="status-value" id="dao-stats">participation 34.2%</span></div>
+              <div class="dao-status-item"><span class="status-icon">✅</span> Staking Pools <span class="status-separator">—</span> <span class="status-value" id="dao-staking-pools">3 pools (85%/148%/248%)</span></div>
+              <div class="dao-status-item"><span class="status-icon">✅</span> Analytics <span class="status-separator">—</span> <span class="status-value" id="dao-analytics">TVL 44.9M</span></div>
+            </div>
+          </div>
+
+          <div class="dao-tab-content" id="tab-governance" style="display: none;">
+            <div class="dao-section-title">Active Proposals</div>
+            <div id="dao-proposals-list" class="dao-list-container">
+              <div class="dao-loading">Loading proposals...</div>
+            </div>
+          </div>
+
+          <div class="dao-tab-content" id="tab-staking" style="display: none;">
+            <div class="dao-section-title">Staking Pools</div>
+            <div id="dao-staking-list" class="dao-list-container">
+              <div class="dao-loading">Loading pools...</div>
+            </div>
+            <div class="dao-staking-form" style="margin-top: 15px; border-top: 1px dashed #008800; padding-top: 10px;">
+              <div style="margin-bottom: 8px;">Stake MEE Tokens</div>
+              <input type="number" id="stake-amount" placeholder="Amount (MEE)" class="retro-input" style="width: 100px;">
+              <select id="stake-pool-select" class="retro-select">
+                <option value="0">Standard (85%)</option>
+                <option value="1">Premium (148%)</option>
+                <option value="2">Ritual (248%)</option>
+              </select>
+              <button id="btn-stake-mee" class="retro-button">Stake Now</button>
+            </div>
+          </div>
+
+          <div class="dao-terminal">
+            <div class="terminal-header">🗳️ Recent Governance Activity</div>
+            <div class="terminal-body">
+              <div id="dao-terminal-log" style="color: #00FF00; font-family: 'Courier New', Courier, monospace; font-size: 11px;">
+                [02:38:19] Proposal #12: "Upgrade Staking APY" PASSED (84.2% For)<br>
+                [01:15:42] New Proposal #13: "Increase Governance Quorum" ACTIVE<br>
+                [00:45:10] TVL Milestone Reached: 44.9M MEE Staked<br>
+                [System] Connected to Ritual Chain (MeeChain) - Chain ID: 13390
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Start Menu -->
+      <div class="start-menu" id="start-menu">
+        <div class="start-menu-item" data-app="myComputer">My Gemtop</div>
+        <div class="start-menu-item" data-app="chrome">Chrome</div>
+        <div class="start-menu-item" data-app="notepad">GemNotes</div>
+        <div class="start-menu-item" data-app="paint">GemPaint</div>
+        <div class="start-menu-item" data-app="doom">Doom II</div>
+        <div class="start-menu-item" data-app="gemini">Gemini App</div>
+        <div class="start-menu-item" data-app="minesweeper">GemSweeper</div>
+        <div class="start-menu-item" data-app="mediaPlayer">GemPlayer</div>
+        <div class="start-menu-item" data-app="ritualDao">Ritual DAO</div>
+      </div>
+
+      <!-- Taskbar -->
+      <div id="taskbar">
+        <button id="start-button">
+          <img
+            src="https://storage.googleapis.com/gemini-95-icons/start-gemini.png"
+            alt="Start"
+            style="width: 80px; height: 70px"
+          />
+        </button>
+        <div id="taskbar-apps">
+        </div>
+      </div>
+
+      <div id="paint-assistant">
+        <div class="assistant-bubble">Thinking...</div>
+        <img
+          src="https://storage.googleapis.com/gemini-95-icons/robot-assistant.gif"
+          alt="Paint Assistant"
+          class="assistant-image"
+        />
+      </div>
+    </div>
+  <script type="module" src="/index.ts"></script>
+</body>
+</html>
